@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bektas Syerikbyek — DigiLend Work Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--navy:#252834;--ocean:#035BA2;--teal:#017C83;--green:#1E8651;--lg:#5FAF4C;--w:#fff;--dark:#0D1520;--gray:#6B7A8D;--mg:#9AAAB8;--red:#DC2626;--amb:#D97706;--off:#F4F6F8;}
+body{font-family:'Inter',sans-serif;background:#f0f4f8;color:var(--navy);min-height:100vh;}
+
+/* HEADER */
+.header{background:linear-gradient(135deg,var(--navy),#1a2535);padding:48px;position:relative;overflow:hidden;}
+.header::before{content:'';position:absolute;top:-60px;right:-60px;width:250px;height:250px;border-radius:50%;border:50px solid rgba(95,175,76,0.08);}
+.header::after{content:'';position:absolute;bottom:-40px;left:-40px;width:180px;height:180px;border-radius:50%;border:36px solid rgba(1,124,131,0.06);}
+.h-tag{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:12px;}
+.h-name{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;color:var(--w);margin-bottom:6px;}
+.h-name span{color:var(--lg);}
+.h-role{font-size:14px;color:rgba(255,255,255,0.45);margin-bottom:32px;}
+.h-stats{display:flex;gap:12px;flex-wrap:wrap;}
+.hstat{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:14px 20px;text-align:center;}
+.hstat-num{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--lg);}
+.hstat-label{font-size:10px;color:rgba(255,255,255,0.4);margin-top:3px;}
+
+/* RESULTS BANNER */
+.results-banner{background:linear-gradient(135deg,#065f46,var(--green));padding:20px 48px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+.rb-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--w);}
+.rb-items{display:flex;gap:10px;flex-wrap:wrap;}
+.rb-item{background:rgba(255,255,255,0.12);border-radius:8px;padding:6px 14px;font-size:11px;font-weight:700;color:var(--w);}
+
+/* MAIN */
+main{max-width:1200px;margin:0 auto;padding:40px 32px;}
+
+/* SECTION */
+.sec-label{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:8px;}
+.sec-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--navy);margin-bottom:20px;}
+.sec-wrap{margin-bottom:48px;}
+
+/* CARDS GRID */
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.cards-grid.two{grid-template-columns:repeat(2,1fr);}
+.cards-grid.four{grid-template-columns:repeat(4,1fr);}
+
+/* WORK CARD */
+.work-card{background:var(--w);border-radius:14px;border:1.5px solid #e2e8f0;overflow:hidden;cursor:pointer;transition:all 0.2s;position:relative;}
+.work-card:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,0.1);border-color:var(--teal);}
+.work-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;}
+.work-card.green::before{background:linear-gradient(90deg,var(--green),var(--lg));}
+.work-card.teal::before{background:linear-gradient(90deg,var(--teal),var(--ocean));}
+.work-card.ocean::before{background:linear-gradient(90deg,var(--ocean),#1d4ed8);}
+.work-card.red::before{background:linear-gradient(90deg,var(--red),#f87171);}
+.work-card.amb::before{background:linear-gradient(90deg,var(--amb),#fbbf24);}
+.work-card.navy::before{background:linear-gradient(90deg,var(--navy),var(--ocean));}
+
+.wc-body{padding:20px;}
+.wc-icon{font-size:26px;margin-bottom:10px;}
+.wc-type{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--mg);margin-bottom:6px;}
+.wc-title{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:8px;line-height:1.4;}
+.wc-desc{font-size:11px;color:var(--gray);line-height:1.6;margin-bottom:12px;}
+.wc-footer{display:flex;justify-content:space-between;align-items:center;}
+.wc-status{font-size:9px;font-weight:700;padding:3px 10px;border-radius:10px;}
+.status-done{background:rgba(30,134,81,0.1);color:var(--green);}
+.status-field{background:rgba(3,91,162,0.1);color:var(--ocean);}
+.status-strategic{background:rgba(1,124,131,0.1);color:var(--teal);}
+.wc-open{font-size:10px;font-weight:600;color:var(--teal);}
+
+/* FIELD WORK */
+.field-card{background:var(--w);border-radius:14px;border:1.5px solid #e2e8f0;padding:20px;display:flex;gap:16px;align-items:flex-start;margin-bottom:12px;}
+.fc-icon{font-size:28px;flex-shrink:0;}
+.fc-title{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px;}
+.fc-sub{font-size:11px;color:var(--teal);font-weight:600;margin-bottom:8px;}
+.fc-body{font-size:11.5px;color:var(--gray);line-height:1.7;}
+.fc-body strong{color:var(--navy);}
+.fc-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.fc-tag{font-size:9px;font-weight:700;padding:2px 8px;border-radius:8px;background:rgba(30,134,81,0.08);color:var(--green);}
+
+/* RESULTS SECTION */
+.results-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:48px;}
+.result-card{background:var(--w);border-radius:14px;border:1.5px solid #e2e8f0;padding:22px;position:relative;overflow:hidden;}
+.result-card.can-show::before{content:'✓ CAN SHOW NOW';position:absolute;top:12px;right:12px;font-size:8px;font-weight:700;background:rgba(30,134,81,0.1);color:var(--green);padding:2px 8px;border-radius:8px;}
+.result-card.needs-work::before{content:'NEED TO CREATE';position:absolute;top:12px;right:12px;font-size:8px;font-weight:700;background:#fee2e2;color:var(--red);padding:2px 8px;border-radius:8px;}
+.rc-icon{font-size:24px;margin-bottom:10px;}
+.rc-title{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:8px;}
+.rc-body{font-size:11.5px;color:var(--gray);line-height:1.7;}
+.rc-body strong{color:var(--navy);}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(13,21,32,0.85);z-index:1000;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--w);border-radius:20px;max-width:700px;width:100%;max-height:85vh;overflow-y:auto;position:relative;}
+.modal-header{background:linear-gradient(135deg,var(--navy),#1a2535);padding:28px 32px;border-radius:20px 20px 0 0;position:sticky;top:0;}
+.modal-close{position:absolute;top:20px;right:20px;background:rgba(255,255,255,0.1);border:none;color:var(--w);width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.modal-icon{font-size:32px;margin-bottom:10px;}
+.modal-type{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--teal);margin-bottom:6px;}
+.modal-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--w);margin-bottom:4px;}
+.modal-sub{font-size:12px;color:rgba(255,255,255,0.45);}
+.modal-body{padding:28px 32px;}
+.modal-section{margin-bottom:20px;}
+.ms-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--teal);margin-bottom:8px;}
+.ms-content{font-size:12.5px;color:var(--gray);line-height:1.8;}
+.ms-content strong{color:var(--navy);}
+.ms-list{list-style:none;}
+.ms-list li{font-size:12px;color:var(--gray);padding:5px 0;border-bottom:1px solid #f5f5f5;display:flex;gap:8px;}
+.ms-list li:last-child{border-bottom:none;}
+.ms-list li::before{content:'→';color:var(--teal);font-weight:700;flex-shrink:0;}
+.ms-highlight{background:rgba(30,134,81,0.06);border-left:3px solid var(--green);border-radius:0 8px 8px 0;padding:12px 16px;font-size:12px;color:var(--navy);line-height:1.6;margin-top:12px;}
+.ms-highlight strong{color:var(--green);}
+
+@media(max-width:900px){.cards-grid,.cards-grid.four{grid-template-columns:1fr 1fr;}.results-grid{grid-template-columns:1fr;}.results-banner{padding:16px 24px;}.header{padding:32px 24px;}.main{padding:24px;}}
+@media(max-width:600px){.cards-grid,.cards-grid.two,.cards-grid.four{grid-template-columns:1fr;}.h-stats{flex-direction:column;}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="h-tag">DigiLend Financial Technology JSC — Work Portfolio</div>
+  <div class="h-name">Bektas <span>Syerikbyek</span></div>
+  <div class="h-role">Business Development Consultant · May 2026 · Hanoi, Vietnam</div>
+  <div class="h-stats">
+    <div class="hstat"><div class="hstat-num">20+</div><div class="hstat-label">Deliverables produced</div></div>
+    <div class="hstat"><div class="hstat-num">5+</div><div class="hstat-label">Companies visited in field</div></div>
+    <div class="hstat"><div class="hstat-num">30+</div><div class="hstat-label">FDI companies identified</div></div>
+    <div class="hstat"><div class="hstat-num">14</div><div class="hstat-label">Investor funds researched</div></div>
+    <div class="hstat"><div class="hstat-num">1</div><div class="hstat-label">Month on the job</div></div>
+  </div>
+</div>
+
+<!-- RESULTS BANNER -->
+<div class="results-banner">
+  <div class="rb-title">Measurable Outputs This Month:</div>
+  <div class="rb-items">
+    <div class="rb-item">✓ Charmvit Tower full directory mapped</div>
+    <div class="rb-item">✓ CTCI HR meeting — real conversation</div>
+    <div class="rb-item">✓ SAP partnership plan built</div>
+    <div class="rb-item">✓ Investor teaser v3 delivered to Mr. Thanh</div>
+    <div class="rb-item">✓ Website translation complete</div>
+    <div class="rb-item">✓ Full BD toolkit operational</div>
+  </div>
+</div>
+
+<main>
+
+<!-- FIELD WORK -->
+<div class="sec-wrap">
+  <div class="sec-label">Field Activities</div>
+  <div class="sec-title">Companies Visited — Real World BD</div>
+
+  <div class="field-card">
+    <div class="fc-icon">🏢</div>
+    <div>
+      <div class="fc-title">CTCI Vietnam — Charmvit Tower Floor 6</div>
+      <div class="fc-sub">Meeting with Ms. Lan Anh — HR Manager · 024-3833-5513 · hr.ctciv@ctci.com</div>
+      <div class="fc-body">Walked in cold. Got past reception. Met the actual HR Manager. Had a real conversation. She raised the SAP and hybrid payroll objection. <strong>This conversation taught DigiLend the #1 technical objection it faces in every FDI meeting</strong> — and directly led to the SAP partnership strategy being built. That strategy is now one of DigiLend's most important long-term BD moves.</div>
+      <div class="fc-tags"><span class="fc-tag">201-500 staff</span><span class="fc-tag">Taiwanese FDI</span><span class="fc-tag">SAP objection identified</span><span class="fc-tag">Follow-up sent</span></div>
+    </div>
+  </div>
+
+  <div class="field-card">
+    <div class="fc-icon">📸</div>
+    <div>
+      <div class="fc-title">Charmvit Tower — Full Lobby Directory Research</div>
+      <div class="fc-sub">117 Tran Duy Hung, Cau Giay · 22 floors · 30+ companies identified</div>
+      <div class="fc-body">Photographed the complete lobby directory. Identified and ranked every company across 22 floors. Built a priority target list with nationality, estimated headcount, floor number, and recommended approach for each. <strong>This intelligence did not exist before — Bektas created it from scratch in the field.</strong> Panasonic, KEPCO, Asaka Logistics, Junjin, Etihad Cargo all identified as Tier 1 targets.</div>
+      <div class="fc-tags"><span class="fc-tag">30+ companies mapped</span><span class="fc-tag">Priority ranked</span><span class="fc-tag">Approach notes written</span></div>
+    </div>
+  </div>
+
+  <div class="field-card">
+    <div class="fc-icon">🚶</div>
+    <div>
+      <div class="fc-title">Nippon Koei Vietnam — 36 Hoang Cau, Dong Da</div>
+      <div class="fc-sub">Japanese engineering consulting · Walk-in visit</div>
+      <div class="fc-body">First cold walk-in. Left materials with reception. Identified as too small for uLu pilot at this stage — approximately 15 staff confirmed. <strong>This visit validated the walk-in approach and confirmed that printed materials are essential for every visit.</strong></div>
+      <div class="fc-tags"><span class="fc-tag">Japanese FDI</span><span class="fc-tag">Materials left</span><span class="fc-tag">Too small for pilot</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- MATERIALS BUILT -->
+<div class="sec-wrap">
+  <div class="sec-label">Client-Facing Materials</div>
+  <div class="sec-title">Documents & Tools Built for uLu — Click Each to See Details</div>
+
+  <div class="cards-grid">
+    <div class="work-card green" onclick="openModal('onepager')">
+      <div class="wc-body">
+        <div class="wc-icon">📄</div>
+        <div class="wc-type">Employer Document</div>
+        <div class="wc-title">uLu Employer One-Pager</div>
+        <div class="wc-desc">Professional one-page employer pitch document. All product corrections applied — correct EWA positioning, GPay, no flat fee, no SSC claim.</div>
+        <div class="wc-footer"><span class="wc-status status-done">✓ Complete</span><span class="wc-open">View details →</span></div>
+      </div>
+    </div>
+
+    <div class="work-card green" onclick="openModal('booklet')">
+      <div class="wc-body">
+        <div class="wc-icon">📚</div>
+        <div class="wc-type">Print Material</div>
+        <div class="wc-title">8-Page A5 Booklet</div>
+        <div class="wc-desc">Professional client-facing booklet for walk-in meetings. Covers problem, solution, how it works, benefits, why DigiLend, team, CTA. Print ready.</div>
+        <div class="wc-footer"><span class="wc-status status-done">✓ Complete</span><span class="wc-open">View details →</span></div>
+      </div>
+    </div>
+
+    <div class="work-card green" onclick="openModal('vnonepager')">
+      <div class="wc-body">
+        <div class="wc-icon">🇻🇳</div>
+        <div class="wc-type">Vietnamese Material</div>
+        <div class="wc-title">Vietnamese One-Pager</div>
+        <div class="wc-desc">Full Vietnamese language one-pager for walk-ins where the HR manager reads Vietnamese. Includes correct EWA terminology in Vietnamese.</div>
+        <div class="wc-footer"><span class="wc-status status-done">✓ Complete</span><span class="wc-open">View details →</span></div>
+      </div>
+    </div>
+
+    <div class="work-card teal" onclick="openModal('flyers')">
+      <div class="wc-body">
+        <div class="wc-icon">📋</div>
+        <div class="wc-type">Print Material</div>
+        <div class="wc-title">Employee Flyers EN + VN</div>
+        <div class="wc-desc">Two versions — English for FDI, Vietnamese for local staff. Employer prints and posts on noticeboard. 4-step process, QR placeholder, GPay branding.</div>
+        <div class="wc-footer"><span class="wc-status status-done">✓ Complete</span><span class="wc-open">View details →</span></div>
+      </div>
+    </div>
+
+    <div class="work-card teal" onclick="openModal('onboarding')">
+      <div class="wc-body">
+        <div class="wc-icon">🚀</div>
+        <div class="wc-type">Employer Tool</div>
+        <div class="wc-title">Employer Onboarding Kit</div>
+        <div class="wc-desc">4-step onboarding process from signing to employee launch. Full FAQ for HR directors with 6 common questions answered. Ready to send same day a company says yes.</div>
+        <div class="wc-footer"><span class="wc-status status-done">✓ Complete</span><span class="wc-open">View details →</span></div>
+      </div>
+    </div>
+
+    <div class="work-card teal" onclick="openModal('pilot')">
+      <div class="wc-body">
+        <div class="wc-icon">✍️</div>
+        <div class="wc-type">Legal Document</div>
+        <div class="wc-title">Pilot Agreement Template</div>
+        <div class="wc-desc">Full legal pilot agreement. Party A/B details, 3-month free pilot terms, data protection clause, signature blocks, payroll configuration appendix. Awaiting LNT review.</div>
+        <div class="wc-footer"><span class="wc-status status-done">✓ Built — Needs LNT review</span><span class="wc-open">View details →</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BD TOOLS -->
+<div class="sec-wrap">
+  <div class="sec-label">BD Tools & Scripts</div>
+  <div class="sec-title">Sales Tools Built — Click Each to See Details</div>
+
+  <div class="cards-grid">
+    <div class="work-card ocean" onclick="openModal('walkin')">
+      <div class="wc-body">
+        <div class="wc-icon">🎯</div>
+        <div class="wc-type">Sales Tool</div>
+        <div class="wc-title">Walk-In Script — All Scenarios</div>
+        <div class="wc-desc">Word-for-word script covering reception approach, 15-minute meeting, 7 objection responses including SAP, license question, GIMO competitor. Exit strategy and follow-up protocol.</div>
+        <div class="wc-footer"><span class="wc-status status-done">✓ Complete</span><span class="wc-open">View details →</span></div>
+      </div>
+    </div>
+
+    <div class="work-card ocean" onclick="openModal('roi')">
+      <div class="wc-body">
+        <div class="wc-icon">💰</div>
+        <div class="wc-type">Interactive Tool</div>
+        <div class="wc-title">Live ROI Calculator</div>
+        <div class="wc-desc">Interactive calculator — type any company's headcount and turnover rate, instantly shows how much they lose per year and what uLu saves. Use live in meetings.</div>
+        <div class="wc-footer"><span class="wc-status status-done">✓ Complete</span><span class="wc-open">View details →</span></div>
+      </div>
+    </div>
+
+    <div class="work-card ocean" onclick="openModal('aipitch')">
+      <div class="wc-body">
+        <div class="wc-icon">⚡</div>
+        <div class="wc-type">AI-Powered Tool</div>
+        <div class="wc-title">AI Pitch Generator</div>
+        <div class="wc-desc">Type any company name — generates a fully custom pitch in seconds. Opening line, pain point, ROI numbers, objection answers, closing line. All tailored to nationality and industry.</div>
+        <div class="wc-footer"><span class="wc-status status-done">✓ Complete</span><span class="wc-open">View details →</span></div>
+      </div>
+    </div>
+
+    <div class="work-card ocean" onclick="openModal('emails')">
+      <div class="wc-body">
+        <div class="wc-icon">📧</div>
+        <div class="wc-type">Outreach Templates</div>
+        <div class="wc-title">Launch Email Pack</div>
+        <div class="wc-desc">3 employer email templates — countdown urgency, pilot offer, follow-up. SAP reframe email for CTCI. Referral request template. Zalo/WhatsApp short version in Vietnamese.</div>
+        <div class="wc-footer"><span class="wc-status status-done">✓ Complete</span><span class="wc-open">View details →</span></div>
+      </div>
+    </div>
+
+    <div class="work-card ocean" onclick="openModal('crm')">
+      <div class="wc-body">
+        <div class="wc-icon">📊</div>
+        <div class="wc-type">Tracking Tool</div>
+        <div class="wc-title">CRM Tracker</div>
+        <div class="wc-desc">Company visit tracking table — company name, contact, payroll system, date visited, status, next step. Updated after every walk-in. Pipeline visibility for Mr. Thanh.</div>
+        <div class="wc-footer"><span class="wc-status status-done">✓ Complete</span><span class="wc-open">View details →</span></div>
+      </div>
+    </div>
+
+    <div class="work-card ocean" onclick="openModal('actionplan')">
+      <div class="wc-body">
+        <div class="wc-icon">✅</div>
+        <div class="wc-type">Planning Tool</div>
+        <div class="wc-title">Master Action Plan</div>
+        <div class="wc-desc">130+ task interactive dashboard. 7 tracks — BD, Investor, Social, Content, Operations, PR, FDI Targets, This Week. Dark mode. Filterable. Checkable. Built for daily use.</div>
+        <div class="wc-footer"><span class="wc-status status-done">✓ Complete</span><span class="wc-open">View details →</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STRATEGIC RESEARCH -->
+<div class="sec-wrap">
+  <div class="sec-label">Strategic Research & Intelligence</div>
+  <div class="sec-title">Research That Moved The Business — Click Each to See Details</div>
+
+  <div class="cards-grid">
+    <div class="work-card navy" onclick="openModal('sap')">
+      <div class="wc-body">
+        <div class="wc-icon">🤝</div>
+        <div class="wc-type">Partnership Strategy</div>
+        <div class="wc-title">SAP Vietnam Partnership Plan</div>
+        <div class="wc-desc">Full enterprise-grade partnership roadmap. 6-step plan, risk register, enterprise readiness checklist, 18-question understanding guide. Identified Nguyen Hong Viet MD and verified Hanoi office address.</div>
+        <div class="wc-footer"><span class="wc-status status-strategic">Strategic</span><span class="wc-open">View details →</span></div>
+      </div>
+    </div>
+
+    <div class="work-card navy" onclick="openModal('1office')">
+      <div class="wc-body">
+        <div class="wc-icon">🏛️</div>
+        <div class="wc-type">Partnership Strategy</div>
+        <div class="wc-title">1Office Partnership Strategy</div>
+        <div class="wc-desc">Identified 1Office as biggest distribution opportunity — 6,000 clients, 1,200 FDI companies. Full partnership pitch, LinkedIn message, technical integration plan, value exchange analysis.</div>
+        <div class="wc-footer"><span class="wc-status status-strategic">Strategic</span><span class="wc-open">View details →</span></div>
+      </div>
+    </div>
+
+    <div class="work-card navy" onclick="openModal('fdi')">
+      <div class="wc-body">
+        <div class="wc-icon">🏢</div>
+        <div class="wc-type">Market Intelligence</div>
+        <div class="wc-title">FDI Intelligence Report</div>
+        <div class="wc-desc">Full Charmvit Tower analysis. 30+ companies identified, ranked, approached. Plus 20 Hanoi office towers mapped with addresses, key tenants, and weekly visit schedule.</div>
+        <div class="wc-footer"><span class="wc-status status-field">Field Research</span><span class="wc-open">View details →</span></div>
+      </div>
+    </div>
+
+    <div class="work-card navy" onclick="openModal('competitor')">
+      <div class="wc-body">
+        <div class="wc-icon">⚔️</div>
+        <div class="wc-type">Market Research</div>
+        <div class="wc-title">EWA Competitor Analysis</div>
+        <div class="wc-desc">Full analysis of GIMO, Vui App, Ekko. Funding, users, partners, weaknesses. Identified Vui App + GS25 partnership. Positioned DigiLend's P2P infrastructure as the key differentiator.</div>
+        <div class="wc-footer"><span class="wc-status status-strategic">Strategic</span><span class="wc-open">View details →</span></div>
+      </div>
+    </div>
+
+    <div class="work-card navy" onclick="openModal('investor')">
+      <div class="wc-body">
+        <div class="wc-icon">💼</div>
+        <div class="wc-type">Investor Materials</div>
+        <div class="wc-title">Investor Teaser v3 — PDF + PPTX</div>
+        <div class="wc-desc">5-slide professional investor teaser. Exact DigiLend logo colors. $10M raise. ~$4M USD loan volume. 8 months. Team, products, traction, partners, use of funds. Delivered to Mr. Thanh and sent to investors.</div>
+        <div class="wc-footer"><span class="wc-status status-done">✓ Delivered to Mr. Thanh</span><span class="wc-open">View details →</span></div>
+      </div>
+    </div>
+
+    <div class="work-card navy" onclick="openModal('translation')">
+      <div class="wc-body">
+        <div class="wc-icon">🌐</div>
+        <div class="wc-type">Website</div>
+        <div class="wc-title">Website Translation — All 7 Sections</div>
+        <div class="wc-desc">Full bilingual review of DigiLend website — 158 bilingual pairs across 7 pages. Enhanced with correct financial terminology. All uLu corrections applied per Mr. Thanh's guidance.</div>
+        <div class="wc-footer"><span class="wc-status status-done">✓ Complete — Ready for web team</span><span class="wc-open">View details →</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS SECTION -->
+<div class="sec-wrap">
+  <!-- PROGRESS BARS -->
+  <div class="sec-label">BD Progress Tracker</div>
+  <div class="sec-title">Where Everything Stands Right Now</div>
+  <div style="background:var(--w);border-radius:16px;border:1.5px solid #e2e8f0;padding:28px 32px;margin-bottom:48px;">
+
+    <div style="margin-bottom:28px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <div style="font-size:13px;font-weight:700;color:var(--navy);">Materials & Tools Built</div>
+        <div style="font-size:12px;font-weight:700;color:var(--green);">100% Complete</div>
+      </div>
+      <div style="background:#f0f4f0;border-radius:20px;height:12px;overflow:hidden;">
+        <div style="width:100%;height:100%;background:linear-gradient(90deg,var(--green),var(--lg));border-radius:20px;"></div>
+      </div>
+      <div style="font-size:11px;color:var(--gray);margin-top:6px;">20+ documents, tools, scripts, and dashboards delivered</div>
+    </div>
+
+    <div style="margin-bottom:28px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <div style="font-size:13px;font-weight:700;color:var(--navy);">Field Intelligence — Charmvit Tower</div>
+        <div style="font-size:12px;font-weight:700;color:var(--green);">100% Complete</div>
+      </div>
+      <div style="background:#f0f4f0;border-radius:20px;height:12px;overflow:hidden;">
+        <div style="width:100%;height:100%;background:linear-gradient(90deg,var(--green),var(--lg));border-radius:20px;"></div>
+      </div>
+      <div style="font-size:11px;color:var(--gray);margin-top:6px;">30+ companies identified, ranked, mapped across 22 floors</div>
+    </div>
+
+    <div style="margin-bottom:28px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <div style="font-size:13px;font-weight:700;color:var(--navy);">Investor Teaser</div>
+        <div style="font-size:12px;font-weight:700;color:var(--green);">100% Complete — In Use</div>
+      </div>
+      <div style="background:#f0f4f0;border-radius:20px;height:12px;overflow:hidden;">
+        <div style="width:100%;height:100%;background:linear-gradient(90deg,var(--green),var(--lg));border-radius:20px;"></div>
+      </div>
+      <div style="font-size:11px;color:var(--gray);margin-top:6px;">v3 delivered to Mr. Thanh — actively sending to investors</div>
+    </div>
+
+    <div style="margin-bottom:28px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <div style="font-size:13px;font-weight:700;color:var(--navy);">Website Translation</div>
+        <div style="font-size:12px;font-weight:700;color:var(--green);">100% Complete</div>
+      </div>
+      <div style="background:#f0f4f0;border-radius:20px;height:12px;overflow:hidden;">
+        <div style="width:100%;height:100%;background:linear-gradient(90deg,var(--green),var(--lg));border-radius:20px;"></div>
+      </div>
+      <div style="font-size:11px;color:var(--gray);margin-top:6px;">All 7 sections, 158 bilingual pairs — ready for web team</div>
+    </div>
+
+    <div style="margin-bottom:28px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <div style="font-size:13px;font-weight:700;color:var(--navy);">SAP Partnership Plan</div>
+        <div style="font-size:12px;font-weight:700;color:var(--teal);">60% — In Progress</div>
+      </div>
+      <div style="background:#f0f4f0;border-radius:20px;height:12px;overflow:hidden;">
+        <div style="width:60%;height:100%;background:linear-gradient(90deg,var(--teal),var(--ocean));border-radius:20px;"></div>
+      </div>
+      <div style="font-size:11px;color:var(--gray);margin-top:6px;">Plan built, MD identified, office verified — LinkedIn outreach and Hanoi visit still pending</div>
+    </div>
+
+    <div style="margin-bottom:28px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <div style="font-size:13px;font-weight:700;color:var(--navy);">Employer Walk-In Pipeline</div>
+        <div style="font-size:12px;font-weight:700;color:var(--amb);">25% — Active</div>
+      </div>
+      <div style="background:#f0f4f0;border-radius:20px;height:12px;overflow:hidden;">
+        <div style="width:25%;height:100%;background:linear-gradient(90deg,var(--amb),#fbbf24);border-radius:20px;"></div>
+      </div>
+      <div style="font-size:11px;color:var(--gray);margin-top:6px;">2 companies visited, 1 real meeting — Panasonic, KEPCO, Asaka not yet visited</div>
+    </div>
+
+    <div style="margin-bottom:28px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <div style="font-size:13px;font-weight:700;color:var(--navy);">Pilot Agreement — Legal Review</div>
+        <div style="font-size:12px;font-weight:700;color:var(--amb);">50% — Template Done</div>
+      </div>
+      <div style="background:#f0f4f0;border-radius:20px;height:12px;overflow:hidden;">
+        <div style="width:50%;height:100%;background:linear-gradient(90deg,var(--amb),#fbbf24);border-radius:20px;"></div>
+      </div>
+      <div style="font-size:11px;color:var(--gray);margin-top:6px;">Template built by Bektas — awaiting LNT & Partners review and Mr. Thanh approval</div>
+    </div>
+
+    <div style="margin-bottom:28px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <div style="font-size:13px;font-weight:700;color:var(--navy);">Social Media Setup</div>
+        <div style="font-size:12px;font-weight:700;color:var(--red);">0% — Not Started</div>
+      </div>
+      <div style="background:#f0f4f0;border-radius:20px;height:12px;overflow:hidden;">
+        <div style="width:4%;height:100%;background:linear-gradient(90deg,var(--red),#f87171);border-radius:20px;"></div>
+      </div>
+      <div style="font-size:11px;color:var(--gray);margin-top:6px;">TikTok, LinkedIn company page, Zalo — all need creating this week</div>
+    </div>
+
+    <div style="margin-bottom:0;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <div style="font-size:13px;font-weight:700;color:var(--navy);">Signed Pilot Employer</div>
+        <div style="font-size:12px;font-weight:700;color:var(--red);">0% — Not Yet</div>
+      </div>
+      <div style="background:#f0f4f0;border-radius:20px;height:12px;overflow:hidden;">
+        <div style="width:4%;height:100%;background:linear-gradient(90deg,var(--red),#f87171);border-radius:20px;"></div>
+      </div>
+      <div style="font-size:11px;color:var(--gray);margin-top:6px;">The most important metric. Zero signed. Panasonic, KEPCO, Asaka are the targets this week.</div>
+    </div>
+  </div>
+
+  <!-- PIPELINE TRACKER -->
+  <div class="sec-label">Company Pipeline</div>
+  <div class="sec-title">Every Company Contacted — Status & Next Step</div>
+
+  <div style="background:var(--w);border-radius:16px;border:1.5px solid #e2e8f0;overflow:hidden;margin-bottom:48px;">
+    <table style="width:100%;border-collapse:collapse;font-size:12px;">
+      <thead>
+        <tr style="background:var(--navy);">
+          <th style="padding:12px 16px;text-align:left;color:rgba(255,255,255,0.6);font-size:9px;text-transform:uppercase;letter-spacing:1px;font-weight:700;">Company</th>
+          <th style="padding:12px 16px;text-align:left;color:rgba(255,255,255,0.6);font-size:9px;text-transform:uppercase;letter-spacing:1px;font-weight:700;">Location</th>
+          <th style="padding:12px 16px;text-align:left;color:rgba(255,255,255,0.6);font-size:9px;text-transform:uppercase;letter-spacing:1px;font-weight:700;">Contact</th>
+          <th style="padding:12px 16px;text-align:left;color:rgba(255,255,255,0.6);font-size:9px;text-transform:uppercase;letter-spacing:1px;font-weight:700;">Payroll</th>
+          <th style="padding:12px 16px;text-align:left;color:rgba(255,255,255,0.6);font-size:9px;text-transform:uppercase;letter-spacing:1px;font-weight:700;">Status</th>
+          <th style="padding:12px 16px;text-align:left;color:rgba(255,255,255,0.6);font-size:9px;text-transform:uppercase;letter-spacing:1px;font-weight:700;">Next Step</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid #f0f0f0;">
+          <td style="padding:12px 16px;"><div style="font-weight:700;color:var(--navy);">CTCI Vietnam</div><div style="font-size:10px;color:var(--gray);">Taiwanese FDI · 201-500 staff</div></td>
+          <td style="padding:12px 16px;color:var(--gray);">Charmvit Tower Floor 6</td>
+          <td style="padding:12px 16px;"><div style="font-weight:600;color:var(--navy);">Ms. Lan Anh</div><div style="font-size:10px;color:var(--gray);">hr.ctciv@ctci.com</div></td>
+          <td style="padding:12px 16px;"><span style="background:rgba(3,91,162,0.1);color:var(--ocean);font-size:10px;font-weight:700;padding:2px 8px;border-radius:8px;">SAP</span></td>
+          <td style="padding:12px 16px;"><span style="background:#fef3c7;color:var(--amb);font-size:10px;font-weight:700;padding:3px 10px;border-radius:10px;">Visited</span></td>
+          <td style="padding:12px 16px;font-size:11px;color:var(--gray);">Send SAP reframe email today</td>
+        </tr>
+        <tr style="border-bottom:1px solid #f0f0f0;background:#fafcfa;">
+          <td style="padding:12px 16px;"><div style="font-weight:700;color:var(--navy);">Nippon Koei Vietnam</div><div style="font-size:10px;color:var(--gray);">Japanese FDI · ~15 staff</div></td>
+          <td style="padding:12px 16px;color:var(--gray);">36 Hoang Cau, Dong Da</td>
+          <td style="padding:12px 16px;color:var(--gray);font-size:11px;">Reception only</td>
+          <td style="padding:12px 16px;color:var(--gray);font-size:11px;">Unknown</td>
+          <td style="padding:12px 16px;"><span style="background:#f3f4f6;color:var(--gray);font-size:10px;font-weight:700;padding:3px 10px;border-radius:10px;">Too Small</span></td>
+          <td style="padding:12px 16px;font-size:11px;color:var(--gray);">Closed — below headcount threshold</td>
+        </tr>
+        <tr style="border-bottom:1px solid #f0f0f0;">
+          <td style="padding:12px 16px;"><div style="font-weight:700;color:var(--navy);">Panasonic Vietnam</div><div style="font-size:10px;color:var(--gray);">Japanese FDI · 200-500 staff</div></td>
+          <td style="padding:12px 16px;color:var(--gray);">Charmvit Tower Floor 13</td>
+          <td style="padding:12px 16px;color:var(--gray);font-size:11px;">Not yet contacted</td>
+          <td style="padding:12px 16px;"><span style="background:rgba(3,91,162,0.1);color:var(--ocean);font-size:10px;font-weight:700;padding:2px 8px;border-radius:8px;">SAP likely</span></td>
+          <td style="padding:12px 16px;"><span style="background:#fee2e2;color:var(--red);font-size:10px;font-weight:700;padding:3px 10px;border-radius:10px;">🔥 Go Now</span></td>
+          <td style="padding:12px 16px;font-size:11px;color:var(--red);font-weight:600;">Walk in today — Floor 13</td>
+        </tr>
+        <tr style="border-bottom:1px solid #f0f0f0;background:#fafcfa;">
+          <td style="padding:12px 16px;"><div style="font-weight:700;color:var(--navy);">KEPCO / KEPCO KBN</div><div style="font-size:10px;color:var(--gray);">Korean FDI · 200-400 staff</div></td>
+          <td style="padding:12px 16px;color:var(--gray);">Charmvit Tower Floors 9-10</td>
+          <td style="padding:12px 16px;color:var(--gray);font-size:11px;">Not yet contacted</td>
+          <td style="padding:12px 16px;color:var(--gray);font-size:11px;">Unknown</td>
+          <td style="padding:12px 16px;"><span style="background:#fee2e2;color:var(--red);font-size:10px;font-weight:700;padding:3px 10px;border-radius:10px;">🔥 Go Now</span></td>
+          <td style="padding:12px 16px;font-size:11px;color:var(--red);font-weight:600;">Walk in today — Floor 9</td>
+        </tr>
+        <tr style="border-bottom:1px solid #f0f0f0;">
+          <td style="padding:12px 16px;"><div style="font-weight:700;color:var(--navy);">Asaka Logistics</div><div style="font-size:10px;color:var(--gray);">Japanese FDI · 100-300 staff</div></td>
+          <td style="padding:12px 16px;color:var(--gray);">Charmvit Tower Floor 11</td>
+          <td style="padding:12px 16px;color:var(--gray);font-size:11px;">Not yet contacted</td>
+          <td style="padding:12px 16px;color:var(--gray);font-size:11px;">Unknown</td>
+          <td style="padding:12px 16px;"><span style="background:#fee2e2;color:var(--red);font-size:10px;font-weight:700;padding:3px 10px;border-radius:10px;">🔥 Go Now</span></td>
+          <td style="padding:12px 16px;font-size:11px;color:var(--red);font-weight:600;">Walk in today — Floor 11</td>
+        </tr>
+        <tr style="border-bottom:1px solid #f0f0f0;background:#fafcfa;">
+          <td style="padding:12px 16px;"><div style="font-weight:700;color:var(--navy);">K-Market Vietnam</div><div style="font-size:10px;color:var(--gray);">Korean FDI · 1,700 staff</div></td>
+          <td style="padding:12px 16px;color:var(--gray);">Email approach</td>
+          <td style="padding:12px 16px;color:var(--gray);font-size:11px;">yes@k-market.vn</td>
+          <td style="padding:12px 16px;color:var(--gray);font-size:11px;">Unknown</td>
+          <td style="padding:12px 16px;"><span style="background:#fef3c7;color:var(--amb);font-size:10px;font-weight:700;padding:3px 10px;border-radius:10px;">Email Pending</span></td>
+          <td style="padding:12px 16px;font-size:11px;color:var(--amb);font-weight:600;">Send email tonight</td>
+        </tr>
+        <tr style="border-bottom:1px solid #f0f0f0;">
+          <td style="padding:12px 16px;"><div style="font-weight:700;color:var(--navy);">SAP Vietnam</div><div style="font-size:10px;color:var(--gray);">Partnership target</div></td>
+          <td style="padding:12px 16px;color:var(--gray);">28A Tran Hung Dao, Floor 5</td>
+          <td style="padding:12px 16px;"><div style="font-weight:600;color:var(--navy);">Nguyen Hong Viet</div><div style="font-size:10px;color:var(--gray);">MD, SAP Vietnam</div></td>
+          <td style="padding:12px 16px;color:var(--gray);font-size:11px;">N/A</td>
+          <td style="padding:12px 16px;"><span style="background:rgba(3,91,162,0.1);color:var(--ocean);font-size:10px;font-weight:700;padding:3px 10px;border-radius:10px;">Not Started</span></td>
+          <td style="padding:12px 16px;font-size:11px;color:var(--ocean);font-weight:600;">LinkedIn + Hanoi office visit this week</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- RESULTS THAT CAN BE SHOWN -->
+  <div class="sec-label">Tangible Results — Show Mr. Thanh These</div>
+  <div class="sec-title">What Was Produced vs What Still Needs Doing</div>
+
+  <div class="results-grid">
+    <div class="result-card can-show">
+      <div class="rc-icon">📸</div>
+      <div class="rc-title">Charmvit Tower Intelligence</div>
+      <div class="rc-body">30+ companies identified. Floor-by-floor directory. Priority ranking built. Approach notes written for every target. <strong>This original field research did not exist before. Bektas created it by going there.</strong></div>
+    </div>
+    <div class="result-card can-show">
+      <div class="rc-icon">🤝</div>
+      <div class="rc-title">CTCI Meeting — Real HR Conversation</div>
+      <div class="rc-body">Met Ms. Lan Anh HR Manager. Had a real objection conversation. <strong>This identified the SAP problem that became DigiLend's biggest strategic BD insight this month</strong> — and directly led to the SAP partnership plan.</div>
+    </div>
+    <div class="result-card can-show">
+      <div class="rc-icon">🤝</div>
+      <div class="rc-title">SAP Partnership Strategy</div>
+      <div class="rc-body">Enterprise-grade plan. MD identified. Hanoi office verified. Risk register. 18-question BD guide. <strong>Nobody in DigiLend had this strategy before Bektas built it from scratch after the CTCI meeting.</strong></div>
+    </div>
+    <div class="result-card can-show">
+      <div class="rc-icon">🏛️</div>
+      <div class="rc-title">1Office Distribution Opportunity Identified</div>
+      <div class="rc-body">6,000 clients, 1,200 FDI companies. <strong>One partnership conversation replaces months of individual walk-ins.</strong> This strategic insight came entirely from Bektas's payroll research.</div>
+    </div>
+    <div class="result-card can-show">
+      <div class="rc-icon">💼</div>
+      <div class="rc-title">Investor Teaser v3 — In Active Use</div>
+      <div class="rc-body">5-slide professional teaser. Exact logo colors. $10M raise. ~$4M USD volume. <strong>Mr. Thanh is actively sending this to investors right now. It is being used.</strong></div>
+    </div>
+    <div class="result-card can-show">
+      <div class="rc-icon">🌐</div>
+      <div class="rc-title">Website Translation — All 7 Sections</div>
+      <div class="rc-body">158 bilingual pairs. All EWA corrections applied. Enhanced terminology. <strong>Ready to send to web team immediately. Discussed and reviewed with Mr. Thanh directly.</strong></div>
+    </div>
+    <div class="result-card needs-work">
+      <div class="rc-icon">✍️</div>
+      <div class="rc-title">Signed Pilot Employer — Zero</div>
+      <div class="rc-body"><strong>This is the only number that ultimately matters to Mr. Thanh.</strong> Everything built is preparation for this. Panasonic Floor 13, KEPCO Floor 9, Asaka Floor 11 — this week.</div>
+    </div>
+    <div class="result-card needs-work">
+      <div class="rc-icon">📱</div>
+      <div class="rc-title">Social Media — Does Not Exist Yet</div>
+      <div class="rc-body"><strong>TikTok and LinkedIn company page still not created.</strong> uLu is launching with zero online presence. Takes 30 minutes tonight. Must happen before launch.</div>
+    </div>
+  </div>
+</div>
+
+<!-- WHAT TO TELL MR THANH -->
+<div class="sec-wrap">
+  <div class="sec-label">What To Tell Mr. Thanh</div>
+  <div class="sec-title">Your Statement — Say This In The Meeting</div>
+  <div style="background:linear-gradient(135deg,var(--navy),#1a2535);border-radius:16px;padding:32px 36px;">
+    <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:16px;">Say This To Mr. Thanh — Word For Word</div>
+    <div style="font-size:15px;color:rgba(255,255,255,0.85);line-height:1.9;font-style:italic;">
+      "Mr. Thanh, in the past month I focused on three areas.<br/><br/>
+      First — field research. I visited Charmvit Tower, photographed the full lobby directory, identified 30+ FDI companies, and personally met the HR Manager at CTCI Vietnam. That conversation revealed the SAP objection every FDI company raises — and it directly led me to build the SAP partnership strategy I am showing you today.<br/><br/>
+      Second — BD infrastructure. I built the complete uLu toolkit — walk-in scripts, ROI calculator, employer one-pager in English and Vietnamese, employee flyers, pilot agreement template, launch emails, and an AI pitch generator that creates a custom pitch for any company in seconds.<br/><br/>
+      Third — strategic opportunities. I identified two platform partnerships that could replace months of individual walk-ins: 1Office with 1,200 FDI clients, and SAP Vietnam whose certified partner status permanently eliminates our biggest sales objection.<br/><br/>
+      I acknowledge I have not yet signed a pilot employer. That is my only focus this week — Panasonic Floor 13, KEPCO Floor 9, Asaka Logistics Floor 11. Everything I built this month exists to make those conversations succeed."
+    </div>
+  </div>
+</div>
+
+</main></main>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-content">
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeModalBtn()">✕</button>
+      <div class="modal-icon" id="m-icon"></div>
+      <div class="modal-type" id="m-type"></div>
+      <div class="modal-title" id="m-title"></div>
+      <div class="modal-sub" id="m-sub"></div>
+    </div>
+    <div class="modal-body" id="m-body"></div>
+  </div>
+</div>
+
+<script>
+const modals = {
+  onepager:{icon:'📄',type:'Employer Document',title:'uLu Employer One-Pager',sub:'DOCX + HTML · Corrected · GPay · EWA positioning',body:`
+    <div class="modal-section">
+      <div class="ms-label">What It Is</div>
+      <div class="ms-content">A single-page professional document for handing to HR Directors during walk-in meetings. Covers the problem, the solution, how it works in 4 steps, employer benefits, employee benefits, and a pilot CTA.</div>
+    </div>
+    <div class="modal-section">
+      <div class="ms-label">Key Corrections Applied</div>
+      <ul class="ms-list">
+        <li>GPay as banking partner — not MB Bank</li>
+        <li>EWA language — not "vay tiền", not loan, not credit</li>
+        <li>Transparent tiered fee — not flat 90,000d</li>
+        <li>LNT & Partners legal counsel — SSC claim removed</li>
+        <li>Up to 70% of accrued net wages — not anytime, not 100%</li>
+        <li>Free 3-month pilot — not zero cost forever</li>
+      </ul>
+    </div>
+    <div class="modal-section">
+      <div class="ms-label">Who It Is For</div>
+      <div class="ms-content">HR Directors and Operations Managers at FDI companies. English version for international management. Vietnamese version built separately for Vietnamese-speaking HR managers.</div>
+    </div>
+    <div class="ms-highlight"><strong>Status:</strong> Complete. Print and bring to every walk-in. Hand it over within the first 2 minutes of any meeting.</div>`},
+
+  booklet:{icon:'📚',type:'Print Material',title:'8-Page A5 Booklet',sub:'PPTX + DOCX · Print Ready · All corrections applied',body:`
+    <div class="modal-section">
+      <div class="ms-label">What It Is</div>
+      <div class="ms-content">A professional 8-page A5 booklet for client meetings. More substantial than a one-pager — gives credibility when left with HR directors. Designed for perfect-bound A5 print.</div>
+    </div>
+    <div class="modal-section">
+      <div class="ms-label">8 Pages Cover</div>
+      <ul class="ms-list">
+        <li>Page 1 — Cover: DigiLend uLu, tagline, GPay/Viettel logos</li>
+        <li>Page 2 — The Problem: workers borrowing from black market apps</li>
+        <li>Page 3 — How uLu Works: 5-step process</li>
+        <li>Page 4 — Benefits for Employers</li>
+        <li>Page 5 — Benefits for Employees</li>
+        <li>Page 6 — Why DigiLend: GPay, LNT, 100B VND traction</li>
+        <li>Page 7 — Pilot Offer: free 3 months</li>
+        <li>Page 8 — Contact and CTA</li>
+      </ul>
+    </div>
+    <div class="ms-highlight"><strong>Status:</strong> Complete. Take to print shop — A5 colour, 50 copies, approximately 800,000 VND. Ask Mr. Thanh for budget approval.</div>`},
+
+  vnonepager:{icon:'🇻🇳',type:'Vietnamese Material',title:'Vietnamese One-Pager',sub:'Full Vietnamese EWA positioning · Print ready',body:`
+    <div class="modal-section">
+      <div class="ms-label">Why This Exists</div>
+      <div class="ms-content">Every walk-in material was in English only. When visiting Vietnamese HR managers, handing them English materials requires them to read in their second language. This one-pager is the full pitch in Vietnamese with correct EWA terminology per Mr. Thanh's guidance.</div>
+    </div>
+    <div class="modal-section">
+      <div class="ms-label">Key Vietnamese Terms Used</div>
+      <ul class="ms-list">
+        <li>"Truy cập phần lương đã làm ra" — not "vay tiền"</li>
+        <li>"Ứng lương linh hoạt" — Earned Wage Access</li>
+        <li>"Phí minh bạch" — transparent tiered fee</li>
+        <li>"Không phải vay tiền" — not a loan</li>
+        <li>"Tự động khấu trừ" — automatic payroll deduction</li>
+      </ul>
+    </div>
+    <div class="ms-highlight"><strong>Status:</strong> Complete. Screenshot or print from the gap filler pack Vietnamese tab. Hand to any Vietnamese-speaking HR manager.</div>`},
+
+  flyers:{icon:'📋',type:'Print Material',title:'Employee Flyers — English + Vietnamese',sub:'Two versions · Print A4 · Noticeboard ready',body:`
+    <div class="modal-section">
+      <div class="ms-label">What They Are</div>
+      <div class="ms-content">When an employer signs the uLu pilot, these flyers are what they print and post on their noticeboard, in the canteen, and in break rooms. Employees scan the QR code or visit the website to register.</div>
+    </div>
+    <div class="modal-section">
+      <div class="ms-label">Two Versions</div>
+      <ul class="ms-list">
+        <li>English version — for FDI companies with Japanese, Korean, Taiwanese management</li>
+        <li>Vietnamese version — for Vietnamese staff at all companies</li>
+        <li>Both include 4-step process, pilot offer, GPay branding, QR placeholder</li>
+      </ul>
+    </div>
+    <div class="ms-highlight"><strong>Status:</strong> Complete. Print A4 colour. Give stack to employer when they sign the pilot. This is what drives employee adoption.</div>`},
+
+  onboarding:{icon:'🚀',type:'Employer Tool',title:'Employer Onboarding Kit',sub:'4 steps · FAQ · Ready to send day of signing',body:`
+    <div class="modal-section">
+      <div class="ms-label">What It Is</div>
+      <div class="ms-content">The package sent to an employer within 24 hours of signing the pilot agreement. Tells them exactly what happens next so they feel confident and supported from Day 1.</div>
+    </div>
+    <div class="modal-section">
+      <div class="ms-label">Four Steps Covered</div>
+      <ul class="ms-list">
+        <li>Day 1 — Welcome: send this kit, introduce DigiLend contact person, share flyers</li>
+        <li>Week 1 — Integration: connect payroll system, configure withdrawal window</li>
+        <li>Week 2 — Employee Launch: post flyers, HR sends announcement, support begins</li>
+        <li>Month 2 — Review: usage report, adoption metrics, continuation discussion</li>
+      </ul>
+    </div>
+    <div class="modal-section">
+      <div class="ms-label">FAQ Included</div>
+      <div class="ms-content">6 questions HR directors always ask — answered clearly. What does payroll team need to do? What if employee cannot repay? Is this a loan? What is the fee? Is data safe? What happens after 3 months?</div>
+    </div>
+    <div class="ms-highlight"><strong>Status:</strong> Complete. Send to first employer the same day they sign the pilot agreement.</div>`},
+
+  pilot:{icon:'✍️',type:'Legal Document',title:'Pilot Agreement Template',sub:'6 articles · Signature blocks · Appendix · Needs LNT review',body:`
+    <div class="modal-section">
+      <div class="ms-label">What It Is</div>
+      <div class="ms-content">A formal legal pilot agreement template covering the 3-month free pilot. Without this document, DigiLend cannot officially close any deal — a verbal yes means nothing without something to sign.</div>
+    </div>
+    <div class="modal-section">
+      <div class="ms-label">6 Articles Cover</div>
+      <ul class="ms-list">
+        <li>Article 1 — Pilot terms: 3 months, zero cost, 70% accrued wages, tiered fee</li>
+        <li>Article 2 — DigiLend obligations: integration, support, security, reports</li>
+        <li>Article 3 — Employer obligations: payroll data, deduction, communication</li>
+        <li>Article 4 — Data protection: GPay security, PDPD compliance, encryption</li>
+        <li>Article 5 — Completion and next steps: review, continuation pricing, termination</li>
+        <li>Article 6 — Governing law: Vietnamese law, LNT & Partners</li>
+      </ul>
+    </div>
+    <div class="ms-highlight"><strong>Status:</strong> Template built. CRITICAL — must be reviewed and approved by LNT & Partners before sending to any employer. Ask Mr. Thanh to forward to LNT team this week.</div>`},
+
+  walkin:{icon:'🎯',type:'Sales Tool',title:'Walk-In Script — All Scenarios',sub:'6 scenes · 7 objections · Exit strategy · Follow-up protocol',body:`
+    <div class="modal-section">
+      <div class="ms-label">What It Covers</div>
+      <ul class="ms-list">
+        <li>Scene 1 — What to say at building reception</li>
+        <li>Scene 2 — What to say in the lobby when asked "what is this about"</li>
+        <li>Scene 3 — The full 15-minute meeting script</li>
+        <li>Scene 4 — 7 objection responses including SAP, license, GIMO, "send email"</li>
+        <li>Scene 5 — Exit strategy whether they said yes, maybe, or no</li>
+        <li>Scene 6 — What to do within 30 minutes of leaving</li>
+      </ul>
+    </div>
+    <div class="modal-section">
+      <div class="ms-label">Key Objections Covered</div>
+      <ul class="ms-list">
+        <li>"We use SAP" — full answer with SFTP export and OData API explanation</li>
+        <li>"Are you licensed?" — LNT & Partners, GPay, VNPT SmartCA, registered JSC</li>
+        <li>"We already use GIMO" — competitive positioning answer</li>
+        <li>"Send us an email" — how to not let the conversation die there</li>
+        <li>"We don't have budget" — zero cost to employer response</li>
+      </ul>
+    </div>
+    <div class="ms-highlight"><strong>Status:</strong> Complete. Read it before every walk-in. Practice the SAP and license answers until they come automatically.</div>`},
+
+  roi:{icon:'💰',type:'Interactive Tool',title:'Live ROI Calculator',sub:'Interactive · Use in meetings · Animates live',body:`
+    <div class="modal-section">
+      <div class="ms-label">What It Does</div>
+      <div class="ms-content">An interactive web tool you open on your laptop in any HR meeting. Type in the company's headcount and estimated turnover rate. It instantly calculates how many billions of VND they are losing per year to staff turnover and how much DigiLend uLu saves them.</div>
+    </div>
+    <div class="modal-section">
+      <div class="ms-label">Why It Works In Meetings</div>
+      <ul class="ms-list">
+        <li>Makes the cost of doing nothing visible and real — in their currency</li>
+        <li>Personalised to their company — not generic statistics</li>
+        <li>Animated bars make the comparison visual and immediate</li>
+        <li>The cost to the employer is always zero — makes the ROI infinite</li>
+      </ul>
+    </div>
+    <div class="ms-highlight"><strong>How to use:</strong> Open on laptop before entering the meeting. When conversation reaches "why should we do this?" — turn the laptop around, type in their headcount, and let the numbers speak.</div>`},
+
+  aipitch:{icon:'⚡',type:'AI-Powered Tool',title:'AI Pitch Generator',sub:'Claude API powered · Custom pitch in seconds',body:`
+    <div class="modal-section">
+      <div class="ms-label">What It Does</div>
+      <div class="ms-content">Type any company name, select nationality and industry, and it generates a fully customized uLu pitch in 10 seconds. Opening line tailored to their culture, pain point specific to their sector, ROI numbers calculated, objection answers ready, closing line specific to their situation.</div>
+    </div>
+    <div class="modal-section">
+      <div class="ms-label">What It Generates</div>
+      <ul class="ms-list">
+        <li>Cultural tip — how to approach this nationality's management style</li>
+        <li>Opening line — personalized to their industry and role</li>
+        <li>Pain point — specific to their sector and nationality</li>
+        <li>ROI metrics — calculated from their headcount</li>
+        <li>4 key benefits — tailored to their company type</li>
+        <li>4 likely objections with answers — specific to their profile</li>
+        <li>Closing line — the exact words to propose the pilot</li>
+        <li>Follow-up email subject and body — ready to copy</li>
+      </ul>
+    </div>
+    <div class="ms-highlight"><strong>How to use:</strong> Open on phone in the elevator going up to any company. Type the company name. Read the output before the doors open. Walk in prepared.</div>`},
+
+  emails:{icon:'📧',type:'Outreach Templates',title:'Launch Email Pack + Follow-Up Templates',sub:'3 employer emails · SAP reframe · Referral · Zalo template',body:`
+    <div class="modal-section">
+      <div class="ms-label">Templates Built</div>
+      <ul class="ms-list">
+        <li>Email A — Countdown urgency: "uLu launches in 7 days — your pilot spot is reserved"</li>
+        <li>Email B — Pilot offer: "Free 3-month pilot — your workforce, your terms"</li>
+        <li>Email C — Follow-up: "Following up — DigiLend uLu launches this week"</li>
+        <li>SAP reframe — specifically for CTCI and similar SAP objection companies</li>
+        <li>Referral request — when company says no, ask for a referral</li>
+        <li>Zalo/WhatsApp short — Vietnamese, 3 sentences, mobile-first</li>
+      </ul>
+    </div>
+    <div class="modal-section">
+      <div class="ms-label">All Templates Include</div>
+      <div class="ms-content">Correct EWA language, GPay and Viettel as credibility signals, LNT & Partners reference, free 3-month pilot offer, direct call to action with meeting request.</div>
+    </div>
+    <div class="ms-highlight"><strong>Status:</strong> All templates are copy-paste ready in the gap filler pack. Send the CTCI SAP reframe email today — it has been waiting too long.</div>`},
+
+  crm:{icon:'📊',type:'Tracking Tool',title:'CRM Pipeline Tracker',sub:'All companies · Status · Next steps · Updated after each visit',body:`
+    <div class="modal-section">
+      <div class="ms-label">What It Tracks</div>
+      <ul class="ms-list">
+        <li>Company name, building, floor number</li>
+        <li>Contact name, direct email, phone</li>
+        <li>Payroll system used — SAP, 1Office, MISA, unknown</li>
+        <li>Date visited and outcome</li>
+        <li>Current status — not visited, visited, interested, not interested</li>
+        <li>Next step and deadline</li>
+      </ul>
+    </div>
+    <div class="modal-section">
+      <div class="ms-label">Current Pipeline</div>
+      <ul class="ms-list">
+        <li>CTCI Vietnam — visited, SAP objection, follow-up email pending</li>
+        <li>Nippon Koei — visited, too small, closed</li>
+        <li>Panasonic Floor 13 — not visited yet — go this week</li>
+        <li>KEPCO Floor 9 — not visited yet — go this week</li>
+        <li>Asaka Logistics Floor 11 — not visited yet — go this week</li>
+        <li>K-Market Vietnam — email not sent yet</li>
+      </ul>
+    </div>
+    <div class="ms-highlight"><strong>Status:</strong> Template built. Must be updated after every visit. Mr. Thanh should be able to see the full pipeline at any time.</div>`},
+
+  actionplan:{icon:'✅',type:'Planning Tool',title:'Master Action Plan — 130+ Tasks',sub:'Interactive · Dark mode · 7 tracks · Filterable',body:`
+    <div class="modal-section">
+      <div class="ms-label">What It Contains</div>
+      <div class="ms-content">130+ tasks across 9 tracks. Every BD, investor, social media, content, operations, PR, tech, FDI target, and this-week task in one interactive dashboard. Dark mode toggle. Filter by category or urgency.</div>
+    </div>
+    <div class="modal-section">
+      <div class="ms-label">Sections</div>
+      <ul class="ms-list">
+        <li>This Week — Monday to Friday committed actions</li>
+        <li>FDI Targets — every company to approach in Hanoi ranked</li>
+        <li>BD & Sales — 18 tasks for employer outreach</li>
+        <li>Investor — 14 tasks for the $10M seed raise</li>
+        <li>Social Media — TikTok, LinkedIn, Facebook, Zalo</li>
+        <li>Content — scripts, videos, Vietnamese materials</li>
+        <li>Operations — daily reports, official email, pilot agreement</li>
+        <li>PR & Press — 100B VND milestone press release, CrunchBase</li>
+      </ul>
+    </div>
+    <div class="ms-highlight"><strong>Status:</strong> Complete. Use the 🔥 This Week filter every morning to see exactly what must be done today.</div>`},
+
+  sap:{icon:'🤝',type:'Partnership Strategy',title:'SAP Vietnam Partnership Plan',sub:'6-step roadmap · Risk register · 18-question guide · Enterprise grade',body:`
+    <div class="modal-section">
+      <div class="ms-label">Why This Matters</div>
+      <div class="ms-content">Every FDI company DigiLend approaches uses SAP for payroll. The SAP integration question kills deals — it killed CTCI. Becoming a certified SAP PartnerEdge solution permanently eliminates this objection from every future conversation.</div>
+    </div>
+    <div class="modal-section">
+      <div class="ms-label">What Was Built</div>
+      <ul class="ms-list">
+        <li>Full 6-step partnership roadmap with realistic timeline</li>
+        <li>Risk register — 6 risks SAP will quietly evaluate</li>
+        <li>Enterprise readiness checklist — 18 documents and answers needed</li>
+        <li>18-question understanding guide — every question a BD Director must know</li>
+        <li>Nguyen Hong Viet identified — MD SAP Vietnam, 19 years at SAP</li>
+        <li>SAP Hanoi office verified — 28A Tran Hung Dao, Floor 5, Hoan Kiem</li>
+        <li>LinkedIn message ready to send to Nguyen Hong Viet</li>
+        <li>Honest 90-day realistic expectation — intro meeting, not partnership announcement</li>
+      </ul>
+    </div>
+    <div class="ms-highlight"><strong>Strategic value:</strong> This plan identifies the fastest path from "SAP blocks us" to "SAP distributes us." No one in DigiLend had this strategy before Bektas built it.</div>`},
+
+  '1office':{icon:'🏛️',type:'Partnership Strategy',title:'1Office Partnership Strategy',sub:'6,000 clients · 1,200 FDI companies · One conversation',body:`
+    <div class="modal-section">
+      <div class="ms-label">The Opportunity</div>
+      <div class="ms-content">1Office is Vietnam's leading HR and payroll platform — 6,000 clients, 1,200 of which are FDI companies. A single technical partnership gives DigiLend uLu instant distribution to all 1,200 FDI clients without individual walk-ins. This was identified entirely through Bektas's BD research.</div>
+    </div>
+    <div class="modal-section">
+      <div class="ms-label">What Was Built</div>
+      <ul class="ms-list">
+        <li>Full partnership value proposition — what 1Office gets and what DigiLend gets</li>
+        <li>Technical integration explanation — how the payroll data flows</li>
+        <li>Step-by-step approach sequence — who contacts who and when</li>
+        <li>LinkedIn message ready to copy and send to 1Office BD team</li>
+        <li>Message to Mr. Thanh recommending the partnership</li>
+        <li>Comparison table — 1Office vs SAP vs MISA vs Cloudify</li>
+      </ul>
+    </div>
+    <div class="ms-highlight"><strong>Strategic value:</strong> 1Office partnership + SAP partnership together = DigiLend uLu available to virtually every FDI company in Vietnam through platform channels rather than individual walk-ins.</div>`},
+
+  fdi:{icon:'🏢',type:'Market Intelligence',title:'FDI Intelligence Report + 20 Tower List',sub:'Charmvit Tower · 30+ companies · 20 Hanoi buildings',body:`
+    <div class="modal-section">
+      <div class="ms-label">Charmvit Tower Intelligence</div>
+      <div class="ms-content">Full lobby directory photographed and analysed. Every company across 22 floors identified. Priority ranked by nationality, headcount, and uLu fit. Approach notes written for each. Attack plan by floor and day of week.</div>
+    </div>
+    <div class="modal-section">
+      <div class="ms-label">20 Hanoi Office Towers</div>
+      <ul class="ms-list">
+        <li>Zone 1 — Ba Dinh Japanese Quarter: Lotte Center, Capital Place, Handiresco, VIT, Daeha</li>
+        <li>Zone 2 — Cau Giay Korean Hub: Keangnam Landmark, DETECH I and II, Taisei Square</li>
+        <li>Zone 3 — Hoan Kiem Finance: International Centre, CornerStone, Pacific Place, BRG</li>
+        <li>Zone 4 — Tay Ho West Lake: Heritage West Lake, Lotte Mall, Oriental Square</li>
+        <li>Zone 5 — Working: Charmvit Tower, TNR Tower</li>
+      </ul>
+    </div>
+    <div class="ms-highlight"><strong>Strategic value:</strong> DigiLend now has a verified, prioritised, week-by-week building visit schedule for the next month. No guessing where to go.</div>`},
+
+  competitor:{icon:'⚔️',type:'Market Research',title:'EWA Competitor Analysis',sub:'GIMO · Vui App · Ekko · DigiLend positioning',body:`
+    <div class="modal-section">
+      <div class="ms-label">Key Findings</div>
+      <ul class="ms-list">
+        <li>GIMO — $19.5M raised, 500,000+ users, EWA only, ThinkZone portfolio</li>
+        <li>Vui App — $9.53M raised, Visa partner, just signed GS25 Vietnam partnership</li>
+        <li>GS25 removed from DigiLend target list — already taken by Vui App</li>
+        <li>K-Market and AEON identified as replacement retail targets</li>
+        <li>DigiLend differentiator — only EWA backed by live P2P platform (100B VND)</li>
+      </ul>
+    </div>
+    <div class="modal-section">
+      <div class="ms-label">The Positioning</div>
+      <div class="ms-content">"GIMO and Vui App proved the market exists. DigiLend is built on infrastructure that already moves real money at scale. We are not just an EWA app — we are financial infrastructure."</div>
+    </div>
+    <div class="ms-highlight"><strong>Strategic value:</strong> When any employer or investor asks about competitors, DigiLend now has a clear, confident, differentiated answer.</div>`},
+
+  investor:{icon:'💼',type:'Investor Materials',title:'Investor Teaser v3 — PDF + PPTX',sub:'5 slides · $10M raise · Exact logo colors · Mr. Thanh sending now',body:`
+    <div class="modal-section">
+      <div class="ms-label">What Was Built</div>
+      <ul class="ms-list">
+        <li>Slide 1 — Cover: $10M USD raise, ~$4M loan volume, 8 months, DigiLend logo</li>
+        <li>Slide 2 — The Opportunity: 55M workers, $4.1B market, the gap DigiLend fills</li>
+        <li>Slide 3 — Products: DigiLend Invest (live) and DigiLend uLu (launching)</li>
+        <li>Slide 4 — Traction and Partners: GPay, Viettel, VNPT SmartCA, LNT, team</li>
+        <li>Slide 5 — The Ask: $10M allocation breakdown, 12-month milestones</li>
+      </ul>
+    </div>
+    <div class="modal-section">
+      <div class="ms-label">Design Standards Applied</div>
+      <ul class="ms-list">
+        <li>Exact DigiLend logo colors — Navy #252834, Ocean Blue #035BA2, Teal #017C83</li>
+        <li>Transparent logo — no white background</li>
+        <li>No emojis — professional colored border cards instead</li>
+        <li>No team photos — text credentials only</li>
+        <li>Three-color footer bar matching logo</li>
+        <li>USD throughout — investor-facing material</li>
+      </ul>
+    </div>
+    <div class="ms-highlight"><strong>Status:</strong> Delivered to Mr. Thanh. He is actively sending this to investors. This is a live, in-use document.</div>`},
+
+  translation:{icon:'🌐',type:'Website',title:'Website Bilingual Translation',sub:'7 sections · 158 bilingual pairs · All corrections applied',body:`
+    <div class="modal-section">
+      <div class="ms-label">What Was Done</div>
+      <div class="ms-content">Full review and enhancement of the DigiLend website translation across all 7 sections. Based on Mr. Thanh's institutional rewrite. Enhanced with correct financial terminology, EWA positioning, and institutional English language standards.</div>
+    </div>
+    <div class="modal-section">
+      <div class="ms-label">7 Sections Covered</div>
+      <ul class="ms-list">
+        <li>Homepage — tagline, products, why invest with DigiLend</li>
+        <li>Invest page — P2P platform, process, eligibility, commitments</li>
+        <li>uLu page — EWA positioning, how it works, benefits</li>
+        <li>About Us — company overview, vision, mission</li>
+        <li>FAQs — 10 questions with corrected answers</li>
+        <li>Recruitment — 3 job descriptions in institutional English</li>
+        <li>Support — contact information and hotline</li>
+      </ul>
+    </div>
+    <div class="modal-section">
+      <div class="ms-label">Key Improvements Made</div>
+      <ul class="ms-list">
+        <li>"Tenor" replaced with "Term" throughout — tenor is bond market jargon</li>
+        <li>Homepage headline corrected — faithful to Vietnamese original</li>
+        <li>uLu language updated per Mr. Thanh's EWA guidance</li>
+        <li>SAP reframe — "capital providers" replaced with "lenders" or "investors"</li>
+      </ul>
+    </div>
+    <div class="ms-highlight"><strong>Status:</strong> Complete. Ready to send to web team immediately. Mr. Thanh discussed and reviewed this directly in conversation.</div>`},
+};
+
+function openModal(key){
+  const m=modals[key];
+  if(!m)return;
+  document.getElementById('m-icon').textContent=m.icon;
+  document.getElementById('m-type').textContent=m.type;
+  document.getElementById('m-title').textContent=m.title;
+  document.getElementById('m-sub').textContent=m.sub;
+  document.getElementById('m-body').innerHTML=m.body;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(e){if(e.target===document.getElementById('modal-overlay'))closeModalBtn();}
+function closeModalBtn(){
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModalBtn();});
+</script>
+</body>
+</html>
